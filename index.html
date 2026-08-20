@@ -1,195 +1,1656 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="NEBULA SMP — Minecraft Survival, Economy & Community">
-<meta name="theme-color" content="#8b5cf6">
-<title>NEBULA SMP | Minecraft Server</title>
-<style>
-:root{--bg:#05050d;--card:rgba(18,18,40,.76);--text:#fff;--muted:#aaa7bd;--purple:#8b5cf6;--pink:#ec4899;--blue:#38bdf8;--border:rgba(255,255,255,.1)}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;color:var(--text);background:radial-gradient(circle at 10% 10%,rgba(139,92,246,.2),transparent 30%),radial-gradient(circle at 90% 20%,rgba(56,189,248,.12),transparent 25%),radial-gradient(circle at 50% 90%,rgba(236,72,153,.12),transparent 30%),var(--bg);line-height:1.6;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:70px 70px}
-a{color:inherit;text-decoration:none}.container{width:min(1120px,92%);margin:auto}
-.navbar{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(5,5,13,.82);backdrop-filter:blur(15px);border-bottom:1px solid var(--border)}
-.nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:22px;font-weight:900;letter-spacing:2px}.logo span{color:var(--purple)}
-.nav-links{display:flex;gap:24px}.nav-links a{font-size:14px;font-weight:700;color:#d8d5e4}.nav-links a:hover{color:#fff}.discord-nav{background:#5865f2;padding:11px 17px;border-radius:10px;font-weight:800;font-size:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:800;border:1px solid var(--border);transition:.2s;cursor:pointer}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.btn-primary{background:linear-gradient(135deg,var(--purple),var(--pink));box-shadow:0 12px 35px rgba(139,92,246,.25)}.btn-dark{background:rgba(255,255,255,.06)}
-.hero{min-height:760px;padding:150px 0 90px;display:flex;align-items:center;text-align:center}.hero-content{max-width:900px;margin:auto}.badge{display:inline-flex;padding:8px 15px;border-radius:999px;border:1px solid rgba(139,92,246,.4);background:rgba(139,92,246,.1);color:#d9c9ff;font-size:13px;font-weight:800;margin-bottom:20px}
-.hero h1{font-size:clamp(55px,10vw,105px);line-height:.95;letter-spacing:-5px}.gradient{background:linear-gradient(90deg,#fff,#c4b5fd,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-description{max-width:700px;margin:25px auto;color:var(--muted);font-size:18px}.hero-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.server-box{margin:40px auto 0;width:min(600px,100%);padding:16px;border:1px solid var(--border);border-radius:16px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:space-between;gap:15px}.server-info{text-align:left}.server-info small{display:block;color:#777;font-size:11px;letter-spacing:1px}.server-ip{font-family:monospace;color:#ddd;font-size:15px}.server-port{color:#8f8ba0;font-size:12px}.copy-btn{padding:10px 15px;border:0;border-radius:10px;background:#fff;color:#08080e;font-weight:900;cursor:pointer}.server-note{margin-top:12px;color:#777;font-size:12px}
-section{padding:90px 0}.section-title{text-align:center;margin-bottom:45px}.eyebrow{color:#a78bfa;font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.section-title h2{font-size:42px;line-height:1.1;margin:8px 0}.section-title p{color:var(--muted);max-width:650px;margin:auto}
-.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;backdrop-filter:blur(12px);transition:.25s}.card:hover{transform:translateY(-5px);border-color:rgba(167,139,250,.4)}.card-icon{font-size:32px;margin-bottom:12px}.card h3{margin-bottom:7px}.card p{color:var(--muted);font-size:14px}
-.staff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.staff-card{text-align:center;padding:30px}.avatar{width:85px;height:85px;border-radius:50%;margin:0 auto 15px;display:grid;place-items:center;font-size:30px;font-weight:900;background:linear-gradient(135deg,var(--purple),var(--pink));border:3px solid rgba(255,255,255,.12)}.role{margin-top:4px;color:#a78bfa;font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase}.staff-description{color:var(--muted);margin-top:8px;font-size:14px}
-.apply-box{position:relative;overflow:hidden;padding:45px;border-radius:25px;border:1px solid rgba(139,92,246,.35);background:linear-gradient(135deg,rgba(139,92,246,.16),rgba(236,72,153,.08))}.apply-content{position:relative;z-index:2}.apply-content h2{font-size:42px;line-height:1.1;margin:8px 0 14px}.apply-content>p{color:var(--muted);margin-bottom:14px;max-width:750px}
-.staff-form{margin-top:28px;max-width:850px}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.form-group{margin-bottom:16px}.form-group label{display:block;margin-bottom:7px;color:#e9e6f2;font-size:13px;font-weight:800}.form-group input,.form-group textarea{width:100%;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:13px 14px;background:rgba(0,0,0,.28);color:#fff;outline:none;font:inherit}.form-group textarea{min-height:115px;resize:vertical}.form-group input:focus,.form-group textarea:focus{border-color:#a78bfa;box-shadow:0 0 0 3px rgba(139,92,246,.12)}.form-group input::placeholder,.form-group textarea::placeholder{color:#777386}.submit-btn{border:0}.submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}.form-status{min-height:24px;margin-top:14px;font-size:14px;font-weight:700}.success{color:#4ade80}.error{color:#fb7185}.hp-field{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-.community-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:800px;margin:auto}.community-card{display:block}
-.faq{max-width:800px;margin:auto}details{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:12px;padding:18px 20px}summary{font-weight:800;cursor:pointer}details p{color:var(--muted);padding-top:12px}
-.cta{text-align:center;padding:100px 20px}.cta h2{font-size:clamp(38px,6vw,60px);line-height:1.05;margin-bottom:15px}.cta p{color:var(--muted);max-width:620px;margin:0 auto 25px}
-footer{border-top:1px solid var(--border);padding:30px 0;color:#858196}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}.socials{display:flex;gap:10px}.socials a{padding:8px 12px;border:1px solid var(--border);border-radius:9px;font-size:13px}
-@media(max-width:850px){.nav-links{display:none}.feature-grid,.staff-grid{grid-template-columns:repeat(2,1fr)}.server-box{flex-direction:column}.server-info{text-align:center}.footer-inner{flex-direction:column;text-align:center}}
-@media(max-width:550px){.feature-grid,.staff-grid,.community-grid,.form-grid{grid-template-columns:1fr}.hero h1{letter-spacing:-2px}.apply-box{padding:30px 22px}.section-title h2,.apply-content h2{font-size:34px}.hero-description{font-size:16px}}
-</style>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>NEBULA SMP | Official Server Website</title>
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #080611;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    /* NAVBAR */
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(8, 6, 17, 0.96);
+      border-bottom: 1px solid #2b1d42;
+    }
+
+    .nav-inner {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      color: #a855f7;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      color: #d8cdea;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      background:
+        radial-gradient(
+          circle at top,
+          #32105a 0%,
+          #130b25 40%,
+          #080611 75%
+        );
+    }
+
+    .hero-content {
+      width: 100%;
+      padding: 80px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid #7c3aed;
+      border-radius: 999px;
+      color: #d8b4fe;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 8vw, 90px);
+      line-height: 1;
+      margin-bottom: 20px;
+      color: #ffffff;
+    }
+
+    .purple {
+      color: #a855f7;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: auto;
+      color: #cfc6db;
+      font-size: 18px;
+    }
+
+    .hero-buttons {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    /* BUTTONS */
+
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: #7c3aed;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #9333ea;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: #171022;
+      border: 1px solid #4c1d95;
+      color: white;
+    }
+
+    /* SERVER IP */
+
+    .server-box {
+      margin: 30px auto 0;
+      max-width: 700px;
+      padding: 18px;
+      background: #120d1d;
+      border: 1px solid #54248b;
+      border-radius: 14px;
+    }
+
+    .server-ip {
+      color: #c084fc;
+      font-size: 18px;
+      font-weight: bold;
+      word-break: break-all;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .eyebrow {
+      color: #a855f7;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .section-title h2 {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: #bdb2cb;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    /* CARDS */
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #110d1a;
+      border: 1px solid #2d2140;
+      border-radius: 16px;
+      padding: 25px;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #7c3aed;
+    }
+
+    .card-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #c4bacf;
+    }
+
+    /* STAFF */
+
+    .staff-name {
+      font-size: 22px;
+      font-weight: bold;
+      color: #c084fc;
+    }
+
+    .staff-role {
+      color: #bdb2cb;
+    }
+
+    /* FORMS */
+
+    .apply-box {
+      max-width: 850px;
+      margin: auto;
+      padding: 30px;
+      background: #110d1a;
+      border: 1px solid #38284f;
+      border-radius: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: bold;
+      color: #e8dff0;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      background: #080611;
+      color: white;
+      border: 1px solid #3b2b50;
+      border-radius: 10px;
+      padding: 13px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #8b5cf6;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .form-status {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .form-status.success {
+      display: block;
+      background: #123322;
+      color: #8df0b1;
+    }
+
+    .form-status.error {
+      display: block;
+      background: #3a1418;
+      color: #ff9aa5;
+    }
+
+    /* REQUIREMENTS */
+
+    .requirements {
+      max-width: 800px;
+      margin: 0 auto 35px;
+      overflow: hidden;
+      border-radius: 15px;
+      border: 1px solid #3d2b54;
+    }
+
+    .requirement-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 14px 20px;
+      border-bottom: 1px solid #2c213a;
+      background: #110d1a;
+    }
+
+    .requirement-row:last-child {
+      border-bottom: none;
+    }
+
+    .requirement-row strong {
+      color: #c084fc;
+    }
+
+    /* FOOTER */
+
+    footer {
+      text-align: center;
+      padding: 35px 15px;
+      background: #050409;
+      border-top: 1px solid #241932;
+      color: #9f93ac;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+
+      .nav-inner {
+        padding: 15px 0;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        justify-content: center;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title h2 {
+        font-size: 30px;
+      }
+
+      .requirement-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+
+    }
+
+  </style>
 </head>
+
 <body>
 
-<nav class="navbar">
-<div class="container nav-inner">
-<a href="#home" class="logo">NEBULA <span>SMP</span></a>
-<div class="nav-links">
-<a href="#features">Features</a><a href="#staff">Staff</a><a href="#apply">Staff Apply</a><a href="#community">Community</a><a href="#faq">FAQ</a>
-</div>
-<a class="discord-nav" href="https://discord.gg/BcN3U55fe" target="_blank" rel="noopener">💬 Discord</a>
-</div>
-</nav>
+  <!-- NAVIGATION -->
 
-<header class="hero" id="home">
-<div class="container hero-content">
-<div class="badge">🌌 WELCOME TO NEBULA SMP</div>
-<h1>ENTER THE <span class="gradient">NEBULA.</span></h1>
-<p class="hero-description">A next-generation Minecraft community built for Survival, Economy and PvP. Build your story, make allies and become a legend.</p>
-<div class="hero-buttons">
-<a class="btn btn-primary" href="https://discord.gg/BcN3U55fe" target="_blank" rel="noopener">🚀 Join Discord</a>
-<a class="btn btn-dark" href="https://www.youtube.com/@JMG-95" target="_blank" rel="noopener">▶ JMG YouTube</a>
-<a class="btn btn-dark" href="#apply">🛡️ Apply for Staff</a>
-</div>
-<div class="server-box">
-<div class="server-info"><small>MINECRAFT SERVER</small><div class="server-ip">india2.hexhost.in:19141</div><div class="server-port">Port: 19141</div></div>
-<button class="copy-btn" onclick="copyServerIP()">Copy IP</button>
-</div>
-<div class="server-note">🟢 Server Address: india2.hexhost.in:19141</div>
-</div>
-</header>
+  <nav>
+    <div class="container nav-inner">
 
-<section id="features"><div class="container">
-<div class="section-title"><div class="eyebrow">WHY NEBULA?</div><h2>Everything you need to play.</h2><p>A community-focused Minecraft experience made for survival, competition and fun.</p></div>
-<div class="feature-grid">
-<div class="card"><div class="card-icon">🌲</div><h3>Survival</h3><p>Build your base, explore the world and create your own story.</p></div>
-<div class="card"><div class="card-icon">💰</div><h3>Economy</h3><p>Trade, earn money and grow your wealth through the economy.</p></div>
-<div class="card"><div class="card-icon">🏆</div><h3>Events</h3><p>Participate in tournaments, giveaways and community events.</p></div>
-</div></div></section>
+      <a href="#home" class="logo">
+        🌌 NEBULA SMP
+      </a>
 
-<section id="staff"><div class="container">
-<div class="section-title"><div class="eyebrow">THE TEAM</div><h2>Meet NEBULA Staff</h2><p>Our team keeps the server friendly, fair and fun for everyone.</p></div>
-<div class="staff-grid">
-<div class="card staff-card"><div class="avatar">J</div><h3>JMG</h3><div class="role">Owner</div><p class="staff-description">Founder and owner of NEBULA SMP.</p></div>
-<div class="card staff-card"><div class="avatar">M</div><h3>MOHIT</h3><div class="role">Owner</div><p class="staff-description">Owner and management of the NEBULA SMP community.</p></div>
-<div class="card staff-card"><div class="avatar">A</div><h3>A_EDITZ</h3><div class="role">Sr. Admin</div><p class="staff-description">Senior administration and server management.</p></div>
-</div></div></section>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#staff">Staff</a>
+        <a href="#rules">Rules</a>
+        <a href="#ranks">Ranks</a>
+        <a href="#creator">Creator</a>
+        <a href="#apply">Staff Apply</a>
+        <a href="#report">Report</a>
+        <a href="#appeal">Appeal</a>
+      </div>
 
-<section id="apply"><div class="container">
-<div class="apply-box"><div class="apply-content">
-<div class="eyebrow">STAFF RECRUITMENT</div>
-<h2>Want to join the NEBULA Staff Team?</h2>
-<p>Fill out the application below. When you submit it, the application will be sent to your NEBULA staff Discord webhook.</p>
+    </div>
+  </nav>
 
-<form id="staffForm" class="staff-form">
-<div class="form-grid">
-<div class="form-group"><label for="minecraft">Minecraft Username *</label><input id="minecraft" maxlength="32" required placeholder="Your Minecraft username"></div>
-<div class="form-group"><label for="discord">Discord Username *</label><input id="discord" maxlength="100" required placeholder="yourusername"></div>
-<div class="form-group"><label for="age">Age *</label><input id="age" type="number" min="13" max="99" required placeholder="Your age"></div>
-<div class="form-group"><label for="timezone">Timezone</label><input id="timezone" maxlength="80" placeholder="e.g. IST (UTC+5:30)"></div>
-</div>
-<div class="form-group"><label for="experience">Previous Staff Experience *</label><textarea id="experience" maxlength="1500" required placeholder="Tell us about your previous staff experience..."></textarea></div>
-<div class="form-group"><label for="why">Why should NEBULA choose you? *</label><textarea id="why" maxlength="1500" required placeholder="Tell us why you would be a good staff member..."></textarea></div>
-<div class="form-group"><label for="activity">How active can you be? *</label><textarea id="activity" maxlength="800" required placeholder="Tell us your expected daily/weekly activity..."></textarea></div>
-<div class="form-group"><label for="additional">Additional Information</label><textarea id="additional" maxlength="1000" placeholder="Anything else you want the staff team to know?"></textarea></div>
-<div class="hp-field" aria-hidden="true"><label>Website</label><input id="website" tabindex="-1" autocomplete="off"></div>
-<button class="btn btn-primary submit-btn" type="submit">🛡️ SUBMIT STAFF APPLICATION</button>
-<div id="formStatus" class="form-status" role="status"></div>
-</form>
-</div></div></div></section>
 
-<section id="community"><div class="container">
-<div class="section-title"><div class="eyebrow">COMMUNITY</div><h2>Stay Connected.</h2><p>Contact the owners, admins and staff through our official Discord.</p></div>
-<div class="community-grid">
-<a class="card community-card" href="https://discord.gg/BcN3U55fe" target="_blank" rel="noopener"><div class="card-icon">💬</div><h3>Official Discord</h3><p>Join the community, contact staff, get announcements and apply for staff.</p></a>
-<a class="card community-card" href="https://www.youtube.com/@JMG-95" target="_blank" rel="noopener"><div class="card-icon">▶️</div><h3>JMG YouTube</h3><p>Watch Minecraft content, NEBULA SMP videos and updates.</p></a>
-</div></div></section>
+  <!-- HOME -->
 
-<section id="faq"><div class="container">
-<div class="section-title"><div class="eyebrow">FAQ</div><h2>Frequently Asked Questions</h2></div>
-<div class="faq">
-<details><summary>How do I join NEBULA SMP?</summary><p>Use server address <strong>india2.hexhost.in</strong> and port <strong>19141</strong>.</p></details>
-<details><summary>How can I apply for staff?</summary><p>Complete the application form above. Your submission will be sent to the NEBULA staff Discord.</p></details>
-<details><summary>How can I contact JMG, MOHIT or A_EDITZ?</summary><p>Join the official NEBULA SMP Discord and contact the appropriate owner, admin or staff member.</p></details>
-<details><summary>Where are announcements posted?</summary><p>Official announcements and community updates are posted through Discord.</p></details>
-</div></div></section>
+  <main id="home">
 
-<section class="cta"><div class="container"><h2>YOUR STORY <span class="gradient">STARTS HERE.</span></h2><p>Join NEBULA SMP and become part of the community.</p><a class="btn btn-primary" href="https://discord.gg/BcN3U55fe" target="_blank" rel="noopener">🌌 JOIN NEBULA SMP</a></div></section>
+    <section class="hero">
 
-<footer><div class="container footer-inner"><div>© <span id="year"></span> NEBULA SMP • Owned by JMG &amp; MOHIT</div><div class="socials"><a href="https://www.youtube.com/@JMG-95" target="_blank" rel="noopener">YouTube</a><a href="https://discord.gg/BcN3U55fe" target="_blank" rel="noopener">Discord</a></div></div></footer>
+      <div class="container hero-content">
 
-<script>
-const SERVER_IP="india2.hexhost.in:19141";
+        <div class="badge">
+          🎮 OFFICIAL MINECRAFT COMMUNITY
+        </div>
 
-/*
- IMPORTANT:
- Do NOT put your Discord webhook URL here.
- This URL must point to the Cloudflare Worker below.
-*/
-const STAFF_FORM_API="https://staffapplications.artsnapz260.workers.dev/";
-document.getElementById("year").textContent=new Date().getFullYear();
+        <h1>
+          WELCOME TO
+          <span class="purple">NEBULA SMP</span>
+        </h1>
 
-function copyServerIP(){
- navigator.clipboard.writeText(SERVER_IP).then(()=>{
-  const b=document.querySelector(".copy-btn"), old=b.textContent;
-  b.textContent="Copied! ✓";
-  setTimeout(()=>b.textContent=old,1500);
- }).catch(()=>alert("Server IP: "+SERVER_IP));
-}
+        <p>
+          Join an exciting Minecraft Survival and Economy experience.
+          Build, explore, trade, compete and become part of the
+          NEBULA SMP community.
+        </p>
 
-document.getElementById("staffForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const status=document.getElementById("formStatus");
- const button=document.querySelector(".submit-btn");
- status.className="form-status";
- status.textContent="";
+        <div class="server-box">
+          <div>🎮 SERVER IP & PORT</div>
 
- if(STAFF_FORM_API.includes("PASTE_YOUR")){
-  status.className="form-status error";
-  status.textContent="❌ The staff form is not connected yet. Configure the Worker URL first.";
-  return;
- }
+          <div class="server-ip">
+            india2.hexhost.in:19141
+          </div>
+        </div>
 
- if(document.getElementById("website").value.trim()) return;
+        <div class="hero-buttons">
 
- const data={
-  minecraft:document.getElementById("minecraft").value.trim(),
-  discord:document.getElementById("discord").value.trim(),
-  age:document.getElementById("age").value.trim(),
-  timezone:document.getElementById("timezone").value.trim(),
-  experience:document.getElementById("experience").value.trim(),
-  why:document.getElementById("why").value.trim(),
-  activity:document.getElementById("activity").value.trim(),
-  additional:document.getElementById("additional").value.trim()
- };
+          <a
+            href="https://discord.gg/BcN3U55fe"
+            target="_blank"
+            class="btn btn-primary"
+          >
+            💬 JOIN DISCORD
+          </a>
 
- button.disabled=true;
- button.textContent="Submitting...";
+          <a
+            href="#apply"
+            class="btn btn-secondary"
+          >
+            🛡️ APPLY FOR STAFF
+          </a>
 
- try{
-  const response=await fetch(STAFF_FORM_API,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify(data)
-  });
-  const result=await response.json().catch(()=>({}));
-  if(!response.ok) throw new Error(result.message||"Submission failed.");
-  status.className="form-status success";
-  status.textContent="✅ Application submitted! The NEBULA staff team has received it.";
-  e.target.reset();
- }catch(err){
-  status.className="form-status error";
-  status.textContent="❌ "+err.message+" Please try again or contact staff on Discord.";
- }finally{
-  button.disabled=false;
-  button.textContent="🛡️ SUBMIT STAFF APPLICATION";
- }
-});
-</script>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section id="features">
+
+      <div class="container">
+
+        <div class="section-title">
+          <div class="eyebrow">EXPLORE NEBULA</div>
+
+          <h2>🌌 Server Features</h2>
+
+          <p>
+            Everything you need for an amazing Minecraft adventure.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+
+          <div class="card">
+            <div class="card-icon">🌲</div>
+            <h3>Survival</h3>
+            <p>
+              Build your base, explore the world and survive with
+              other players.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">💰</div>
+            <h3>Economy</h3>
+            <p>
+              Earn money, trade with players and grow your wealth.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">⚔️</div>
+            <h3>PvP</h3>
+            <p>
+              Test your skills and compete against other players.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🏆</div>
+            <h3>Events</h3>
+            <p>
+              Join community events, competitions and giveaways.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- STAFF -->
+
+    <section id="staff">
+
+      <div class="container">
+
+        <div class="section-title">
+          <div class="eyebrow">THE TEAM</div>
+
+          <h2>👑 NEBULA SMP Staff</h2>
+        </div>
+
+        <div class="feature-grid">
+
+          <div class="card">
+            <div class="card-icon">👑</div>
+            <div class="staff-name">JMG</div>
+            <div class="staff-role">Owner</div>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">👑</div>
+            <div class="staff-name">MOHIT</div>
+            <div class="staff-role">Owner</div>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🛡️</div>
+            <div class="staff-name">A_EDITZ</div>
+            <div class="staff-role">Senior Admin</div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- RULES -->
+
+    <section id="rules">
+
+      <div class="container">
+
+        <div class="section-title">
+          <div class="eyebrow">COMMUNITY RULES</div>
+
+          <h2>📜 NEBULA SMP Rules</h2>
+
+          <p>
+            Please follow the rules to keep our community fair and fun.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+
+          <div class="card">
+            <div class="card-icon">💬</div>
+            <h3>General Rules</h3>
+            <p>
+              • Respect everyone<br>
+              • No harassment or bullying<br>
+              • No spam<br>
+              • Keep chats appropriate<br>
+              • Follow reasonable staff instructions
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🚫</div>
+            <h3>No Advertising</h3>
+            <p>
+              Do not advertise other Discord servers, Minecraft
+              servers, SMPs or server IPs without permission.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🎮</div>
+            <h3>Minecraft Rules</h3>
+            <p>
+              • No cheats or hacks<br>
+              • No exploit abuse<br>
+              • No intentional griefing<br>
+              • No harassment<br>
+              • No server advertising
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>Staff Rules</h3>
+            <p>
+              • Don't abuse powers<br>
+              • Be fair and respectful<br>
+              • Don't give unfair advantages<br>
+              • Keep staff information private<br>
+              • No promoting other servers
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">⚠️</div>
+            <h3>Punishments</h3>
+            <p>
+              First offence: warning or mute.<br>
+              Repeated offences can lead to longer mutes or temporary
+              bans. Serious or repeated violations may result in
+              longer action.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- RANKS -->
+
+    <section id="ranks">
+
+      <div class="container">
+
+        <div class="section-title">
+          <div class="eyebrow">SUPPORT NEBULA</div>
+
+          <h2>💎 Premium Ranks</h2>
+
+          <p>
+            Contact an owner or administrator on Discord for rank
+            information.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+
+          <div class="card">
+            <div class="card-icon">🟢</div>
+            <h3>VIP</h3>
+            <h2>₹99</h2>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🔵</div>
+            <h3>VIP+</h3>
+            <h2>₹199</h2>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🟣</div>
+            <h3>MVP</h3>
+            <h2>₹299</h2>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🟡</div>
+            <h3>CELESTIAL</h3>
+            <h2>₹599</h2>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">💜</div>
+            <h3>SUPREME</h3>
+            <h2>₹999</h2>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CREATOR PROGRAM -->
+
+    <section id="creator">
+
+      <div class="container">
+
+        <div class="section-title">
+
+          <div class="eyebrow">
+            NEBULA SMP CREATOR PROGRAM
+          </div>
+
+          <h2>🎥 Become a NEBULA Creator</h2>
+
+          <p>
+            Want the <strong>[✦ CREATOR]</strong> rank? 👑
+            Promote NEBULA SMP on your YouTube channel and unlock
+            exclusive perks!
+          </p>
+
+        </div>
+
+        <div class="requirements">
+
+          <div class="requirement-row">
+            <span>🎥 Long Videos</span>
+            <strong>5 Videos</strong>
+          </div>
+
+          <div class="requirement-row">
+            <span>📱 Shorts</span>
+            <strong>7 Shorts</strong>
+          </div>
+
+          <div class="requirement-row">
+            <span>📢 Community Posts</span>
+            <strong>5 Posts</strong>
+          </div>
+
+          <div class="requirement-row">
+            <span>🔴 Live Streams</span>
+            <strong>2–3 Streams</strong>
+          </div>
+
+          <div class="requirement-row">
+            <span>👀 Minimum Views</span>
+            <strong>5000+ Total Views</strong>
+          </div>
+
+          <div class="requirement-row">
+            <span>⏱️ Activity</span>
+            <strong>Stay Consistent</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CREATOR APPLICATION -->
+
+    <section id="creator-apply">
+
+      <div class="container">
+
+        <div class="section-title">
+          <div class="eyebrow">CREATOR APPLICATION</div>
+
+          <h2>🎥 Apply for [✦ CREATOR]</h2>
+
+          <p>
+            Fill out the form and our team will review your application.
+          </p>
+        </div>
+
+        <div class="apply-box">
+
+          <form id="creatorForm">
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label>Minecraft Username *</label>
+
+                <input
+                  id="creatorMinecraft"
+                  required
+                  placeholder="Your Minecraft username"
+                >
+              </div>
+
+              <div class="form-group">
+                <label>Discord Username *</label>
+
+                <input
+                  id="creatorDiscord"
+                  required
+                  placeholder="Your Discord username"
+                >
+              </div>
+
+            </div>
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label>YouTube Channel Name *</label>
+
+                <input
+                  id="creatorChannelName"
+                  required
+                  placeholder="Your YouTube channel name"
+                >
+              </div>
+
+              <div class="form-group">
+                <label>YouTube Channel Link *</label>
+
+                <input
+                  id="creatorChannelLink"
+                  type="url"
+                  required
+                  placeholder="https://youtube.com/..."
+                >
+              </div>
+
+            </div>
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label>Subscribers</label>
+
+                <input
+                  id="creatorSubscribers"
+                  placeholder="Example: 1,000"
+                >
+              </div>
+
+              <div class="form-group">
+                <label>Total Views</label>
+
+                <input
+                  id="creatorViews"
+                  placeholder="Example: 5000"
+                >
+              </div>
+
+            </div>
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label>Long Videos</label>
+
+                <input
+                  id="creatorLongVideos"
+                  type="number"
+                  min="0"
+                  placeholder="0"
+                >
+              </div>
+
+              <div class="form-group">
+                <label>Shorts</label>
+
+                <input
+                  id="creatorShorts"
+                  type="number"
+                  min="0"
+                  placeholder="0"
+                >
+              </div>
+
+            </div>
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label>Community Posts</label>
+
+                <input
+                  id="creatorPosts"
+                  type="number"
+                  min="0"
+                  placeholder="0"
+                >
+              </div>
+
+              <div class="form-group">
+                <label>Live Streams</label>
+
+                <input
+                  id="creatorStreams"
+                  type="number"
+                  min="0"
+                  placeholder="0"
+                >
+              </div>
+
+            </div>
+
+            <div class="form-group">
+              <label>
+                Why do you want the [✦ CREATOR] rank? *
+              </label>
+
+              <textarea
+                id="creatorWhy"
+                required
+                placeholder="Tell us why you want to become a NEBULA SMP Creator..."
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+            >
+              🎥 SUBMIT CREATOR APPLICATION
+            </button>
+
+            <div
+              id="creatorStatus"
+              class="form-status"
+            ></div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- STAFF APPLICATION -->
+
+    <section id="apply">
+
+      <div class="container">
+
+        <div class="section-title">
+          <div class="eyebrow">JOIN THE TEAM</div>
+
+          <h2>🛡️ Staff Application</h2>
+
+          <p>
+            Want to help manage NEBULA SMP? Apply now.
+          </p>
+        </div>
+
+        <div class="apply-box">
+
+          <form id="staffForm">
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label>Minecraft Username *</label>
+
+                <input
+                  id="staffMinecraft"
+                  required
+                  placeholder="Your Minecraft username"
+                >
+              </div>
+
+              <div class="form-group">
+                <label>Discord Username *</label>
+
+                <input
+                  id="staffDiscord"
+                  required
+                  placeholder="Your Discord username"
+                >
+              </div>
+
+            </div>
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label>Age *</label>
+
+                <input
+                  id="staffAge"
+                  type="number"
+                  min="13"
+                  required
+                  placeholder="Your age"
+                >
+              </div>
+
+              <div class="form-group">
+                <label>Timezone</label>
+
+                <input
+                  id="staffTimezone"
+                  placeholder="Example: IST"
+                >
+              </div>
+
+            </div>
+
+            <div class="form-group">
+              <label>Previous Staff Experience *</label>
+
+              <textarea
+                id="staffExperience"
+                required
+                placeholder="Tell us about your previous staff experience..."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Why should NEBULA choose you? *</label>
+
+              <textarea
+                id="staffWhy"
+                required
+                placeholder="Tell us why you would be a good staff member..."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>How active can you be? *</label>
+
+              <textarea
+                id="staffActivity"
+                required
+                placeholder="Example: 3-5 hours daily"
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Additional Information</label>
+
+              <textarea
+                id="staffAdditional"
+                placeholder="Anything else you want us to know?"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+            >
+              🛡️ SUBMIT STAFF APPLICATION
+            </button>
+
+            <div
+              id="staffStatus"
+              class="form-status"
+            ></div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- REPORT -->
+
+    <section id="report">
+
+      <div class="container">
+
+        <div class="section-title">
+          <div class="eyebrow">PLAYER SAFETY</div>
+
+          <h2>🚨 Report a Player</h2>
+
+          <p>
+            Report rule-breaking players to the staff team.
+          </p>
+        </div>
+
+        <div class="apply-box">
+
+          <form id="reportForm">
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label>Your Minecraft Username *</label>
+
+                <input
+                  id="reportMinecraft"
+                  required
+                  placeholder="Your Minecraft username"
+                >
+              </div>
+
+              <div class="form-group">
+                <label>Your Discord Username *</label>
+
+                <input
+                  id="reportDiscord"
+                  required
+                  placeholder="Your Discord username"
+                >
+              </div>
+
+            </div>
+
+            <div class="form-group">
+              <label>Reported Player *</label>
+
+              <input
+                id="reportedPlayer"
+                required
+                placeholder="Minecraft username of the reported player"
+              >
+            </div>
+
+            <div class="form-group">
+              <label>Reason *</label>
+
+              <textarea
+                id="reportReason"
+                required
+                placeholder="Explain what happened..."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Evidence Link</label>
+
+              <input
+                id="reportEvidence"
+                type="url"
+                placeholder="Screenshot or video link"
+              >
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+            >
+              🚨 SUBMIT PLAYER REPORT
+            </button>
+
+            <div
+              id="reportStatus"
+              class="form-status"
+            ></div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- BAN APPEAL -->
+
+    <section id="appeal">
+
+      <div class="container">
+
+        <div class="section-title">
+          <div class="eyebrow">BAN APPEALS</div>
+
+          <h2>🔨 Submit a Ban Appeal</h2>
+
+          <p>
+            If you believe your punishment should be reviewed,
+            submit an appeal.
+          </p>
+        </div>
+
+        <div class="apply-box">
+
+          <form id="appealForm">
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label>Minecraft Username *</label>
+
+                <input
+                  id="appealMinecraft"
+                  required
+                  placeholder="Your Minecraft username"
+                >
+              </div>
+
+              <div class="form-group">
+                <label>Discord Username *</label>
+
+                <input
+                  id="appealDiscord"
+                  required
+                  placeholder="Your Discord username"
+                >
+              </div>
+
+            </div>
+
+            <div class="form-group">
+              <label>Ban Reason *</label>
+
+              <textarea
+                id="banReason"
+                required
+                placeholder="Why were you banned?"
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>
+                Why should we review your appeal? *
+              </label>
+
+              <textarea
+                id="appealReason"
+                required
+                placeholder="Explain why your appeal should be reviewed..."
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+            >
+              🔨 SUBMIT BAN APPEAL
+            </button>
+
+            <div
+              id="appealStatus"
+              class="form-status"
+            ></div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+      🌌 NEBULA SMP • Official Minecraft Community
+    </p>
+
+    <br>
+
+    <a
+      href="https://discord.gg/BcN3U55fe"
+      target="_blank"
+    >
+      💬 Discord
+    </a>
+
+    &nbsp; | &nbsp;
+
+    <a
+      href="https://www.youtube.com/@JMG-95"
+      target="_blank"
+    >
+      ▶️ JMG YouTube
+    </a>
+
+  </footer>
+
+
+  <script>
+
+    // =====================================
+    // CLOUDFLARE WORKER URL
+    // =====================================
+
+    const API =
+      "https://staffapplications.artsnapz260.workers.dev";
+
+
+    // =====================================
+    // SUBMIT FORM FUNCTION
+    // =====================================
+
+    async function submitForm(
+      endpoint,
+      data,
+      statusElement,
+      button
+    ) {
+
+      statusElement.className = "form-status";
+      statusElement.textContent = "";
+
+      const originalText = button.textContent;
+
+      button.disabled = true;
+      button.textContent = "Submitting...";
+
+      try {
+
+        const response = await fetch(
+          API + endpoint,
+          {
+            method: "POST",
+
+            headers: {
+              "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(data)
+          }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.message || "Submission failed."
+          );
+        }
+
+        statusElement.className =
+          "form-status success";
+
+        statusElement.textContent =
+          "✅ " + result.message;
+
+        return true;
+
+      } catch (error) {
+
+        statusElement.className =
+          "form-status error";
+
+        statusElement.textContent =
+          "❌ " +
+          error.message +
+          " Please try again or contact staff on Discord.";
+
+        return false;
+
+      } finally {
+
+        button.disabled = false;
+        button.textContent = originalText;
+
+      }
+    }
+
+
+    // =====================================
+    // STAFF APPLICATION
+    // =====================================
+
+    document
+      .getElementById("staffForm")
+      .addEventListener(
+        "submit",
+        async function(event) {
+
+          event.preventDefault();
+
+          const button =
+            this.querySelector("button");
+
+          const status =
+            document.getElementById(
+              "staffStatus"
+            );
+
+          const success =
+            await submitForm(
+              "/staff",
+              {
+                minecraft:
+                  document.getElementById(
+                    "staffMinecraft"
+                  ).value,
+
+                discord:
+                  document.getElementById(
+                    "staffDiscord"
+                  ).value,
+
+                age:
+                  document.getElementById(
+                    "staffAge"
+                  ).value,
+
+                timezone:
+                  document.getElementById(
+                    "staffTimezone"
+                  ).value,
+
+                experience:
+                  document.getElementById(
+                    "staffExperience"
+                  ).value,
+
+                why:
+                  document.getElementById(
+                    "staffWhy"
+                  ).value,
+
+                activity:
+                  document.getElementById(
+                    "staffActivity"
+                  ).value,
+
+                additional:
+                  document.getElementById(
+                    "staffAdditional"
+                  ).value
+              },
+              status,
+              button
+            );
+
+          if (success) {
+            this.reset();
+          }
+        }
+      );
+
+
+    // =====================================
+    // CREATOR APPLICATION
+    // =====================================
+
+    document
+      .getElementById("creatorForm")
+      .addEventListener(
+        "submit",
+        async function(event) {
+
+          event.preventDefault();
+
+          const button =
+            this.querySelector("button");
+
+          const status =
+            document.getElementById(
+              "creatorStatus"
+            );
+
+          const success =
+            await submitForm(
+              "/creator",
+              {
+                minecraft:
+                  document.getElementById(
+                    "creatorMinecraft"
+                  ).value,
+
+                discord:
+                  document.getElementById(
+                    "creatorDiscord"
+                  ).value,
+
+                channelName:
+                  document.getElementById(
+                    "creatorChannelName"
+                  ).value,
+
+                channelLink:
+                  document.getElementById(
+                    "creatorChannelLink"
+                  ).value,
+
+                subscribers:
+                  document.getElementById(
+                    "creatorSubscribers"
+                  ).value,
+
+                longVideos:
+                  document.getElementById(
+                    "creatorLongVideos"
+                  ).value,
+
+                shorts:
+                  document.getElementById(
+                    "creatorShorts"
+                  ).value,
+
+                communityPosts:
+                  document.getElementById(
+                    "creatorPosts"
+                  ).value,
+
+                streams:
+                  document.getElementById(
+                    "creatorStreams"
+                  ).value,
+
+                totalViews:
+                  document.getElementById(
+                    "creatorViews"
+                  ).value,
+
+                whyCreator:
+                  document.getElementById(
+                    "creatorWhy"
+                  ).value
+              },
+              status,
+              button
+            );
+
+          if (success) {
+            this.reset();
+          }
+        }
+      );
+
+
+    // =====================================
+    // PLAYER REPORT
+    // =====================================
+
+    document
+      .getElementById("reportForm")
+      .addEventListener(
+        "submit",
+        async function(event) {
+
+          event.preventDefault();
+
+          const button =
+            this.querySelector("button");
+
+          const status =
+            document.getElementById(
+              "reportStatus"
+            );
+
+          const success =
+            await submitForm(
+              "/report",
+              {
+                minecraft:
+                  document.getElementById(
+                    "reportMinecraft"
+                  ).value,
+
+                discord:
+                  document.getElementById(
+                    "reportDiscord"
+                  ).value,
+
+                reportedPlayer:
+                  document.getElementById(
+                    "reportedPlayer"
+                  ).value,
+
+                reason:
+                  document.getElementById(
+                    "reportReason"
+                  ).value,
+
+                evidence:
+                  document.getElementById(
+                    "reportEvidence"
+                  ).value
+              },
+              status,
+              button
+            );
+
+          if (success) {
+            this.reset();
+          }
+        }
+      );
+
+
+    // =====================================
+    // BAN APPEAL
+    // =====================================
+
+    document
+      .getElementById("appealForm")
+      .addEventListener(
+        "submit",
+        async function(event) {
+
+          event.preventDefault();
+
+          const button =
+            this.querySelector("button");
+
+          const status =
+            document.getElementById(
+              "appealStatus"
+            );
+
+          const success =
+            await submitForm(
+              "/appeal",
+              {
+                minecraft:
+                  document.getElementById(
+                    "appealMinecraft"
+                  ).value,
+
+                discord:
+                  document.getElementById(
+                    "appealDiscord"
+                  ).value,
+
+                banReason:
+                  document.getElementById(
+                    "banReason"
+                  ).value,
+
+                appealReason:
+                  document.getElementById(
+                    "appealReason"
+                  ).value
+              },
+              status,
+              button
+            );
+
+          if (success) {
+            this.reset();
+          }
+        }
+      );
+
+  </script>
+
 </body>
 </html>
